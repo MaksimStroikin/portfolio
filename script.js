@@ -101,6 +101,13 @@ function makeThumbnail(item, index, figure) {
   return button;
 }
 
+function playDemo(video) {
+  if (!video) return;
+  video.scrollIntoView({block:'nearest', behavior:'instant'});
+  // Leave native controls available if the browser declines playback.
+  video.play().catch(() => {});
+}
+
 function renderGallery(gallery, entries) {
   const items = (entries || []).filter(item => item?.src?.trim());
   if (!items.length) {
@@ -150,7 +157,11 @@ function renderGallery(gallery, entries) {
   const counter = gallery.querySelector('.gallery-count');
   items.forEach((item, i) => {
     const thumb = makeThumbnail(item, i, slides[i]);
-    thumb.addEventListener('click', () => select(thumbnails.indexOf(thumb)));
+    thumb.addEventListener('click', () => {
+      const index = thumbnails.indexOf(thumb);
+      select(index);
+      playDemo(slides[index].querySelector('video'));
+    });
     thumbnails.push(thumb);
   });
   strip.append(...thumbnails);
@@ -173,6 +184,7 @@ function renderGallery(gallery, entries) {
   }
   function revealSelection() {
     if (!strip.clientWidth) return;
+    counter.classList.toggle('sr-only', strip.scrollWidth <= strip.clientWidth);
 
     const selected = thumbnails[current];
     // Scroll only the thumbnail row, never the project dialog or page.
@@ -272,15 +284,28 @@ function renderPortfolio() {
     link.setAttribute('aria-label', 'View project: ' + project.title);
     if (project.thumbnailStyle) card.querySelector('.card-art').classList.add(...project.thumbnailStyle.split(/\s+/));
     const art = card.querySelector('.card-art');
-    if (project.gallery?.some(item => item?.type === 'video' && item.src?.trim())) {
-      art.append(make('span', 'video-badge', labels.video));
-      link.setAttribute('aria-label', link.getAttribute('aria-label') + ', ' + labels.video);
+    if (project.thumbnail && project.gallery?.some(item => item?.type === 'video' && item.src?.trim())
+        && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+      const play = make('button', 'video-badge');
+      play.type = 'button';
+      play.title = 'Play video';
+      play.setAttribute('aria-label', 'Play video: ' + project.title);
+      play.setAttribute('aria-haspopup', 'dialog');
+      play.append(make('span', 'zoom-symbol'));
+      play.addEventListener('click', () => {
+        openCase(link, play);
+        const thumb = content.querySelector('.video-thumb');
+        if (thumb) thumb.click();
+        else playDemo(content.querySelector('video'));
+      });
+      card.append(play);
     }
     const thumbnail = art.querySelector('img');
     // Only use the explicitly assigned thumbnail; never guess from the gallery.
     if (project.thumbnail) {
       thumbnail.addEventListener('error', () => {
         art.hidden = true;
+        card.querySelector('.video-badge')?.remove();
         card.querySelector(':scope > .enlarge')?.remove();
         preparePrint();
       }, {once: true});
@@ -557,6 +582,11 @@ function syncCase() {
   }
   preparePrint();
 }
+function openCase(link, trigger) {
+  opener = trigger;
+  history.pushState({portfolioCase:true}, '', link.hash);
+  syncCase();
+}
 function closeCase() {
   if (history.state && history.state.portfolioCase) {
     history.back();
@@ -774,9 +804,7 @@ if (typeof dialog.showModal === 'function') {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      opener = link;
-      history.pushState({portfolioCase:true}, '', link.hash);
-      syncCase();
+      openCase(link, link);
     });
   });
   document.getElementById('close-case').addEventListener('click', closeCase);
