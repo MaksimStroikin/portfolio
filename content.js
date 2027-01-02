@@ -135,9 +135,9 @@ const projects = [
             "RGB Sensors",
             "Soldering"
         ],
-        "what": "I developed the electrical system and navigation software for an autonomous mobile robot designed to autonomously navigate a maze, respond to a traffic light, as well as retrieve a bottle and return to base within 3 minutes.",
-        "how": "I designed and assembled the 5 V and 12 V power distribution system, soldered wiring harnesses and integrated the sensors, driving motors, and robotic arm. I programmed the Arduino Mega 2560 in C++ to navigate the maze and avoid obstacles using ultrasonic sensors. I also implemented colour recognition using normalized RGB values to identify traffic signals and locate the target bottle.",
-        "result": "The robot completed the challenge in 119 seconds, successfully retrieving the bottle and returning to base without collisions or incurring any penalties.",
+        "what": "I developed the electrical system and navigation software for an autonomous mobile robot designed to navigate a maze, respond to traffic lights, retrieve a bottle and return to base within 3 minutes.",
+        "how": "I designed and assembled the 5 V and 12 V power distribution system, soldered wiring harnesses and integrated the sensors, drive motors and robotic arm. I programmed the Arduino Mega 2560 in C++ to navigate the maze and avoid obstacles using ultrasonic sensors. I also implemented colour recognition using normalized RGB values to identify traffic signals and locate the target bottle.",
+        "result": "The robot completed the challenge in 119 seconds, retrieving the bottle and returning to base without collisions or penalties.",
         "technicalDetails": [
             ["Controller", "Arduino Mega 2560"],
             ["Sensors", "3 × HC-SR04, TCS34725"],
@@ -179,7 +179,7 @@ const projects = [
         "year": "2026",
         "context": contexts.petra,
         "date": "August 2026",
-        "summary": "An adjustable-width conveyor that automatically transfers dispensing pumps and caps between two robotic arms.",
+        "summary": "An adjustable-width conveyor that automatically transfers dispensing pumps and caps between 2 robotic arms.",
         "tools": [
             "CLICK PLUS PLC",
             "Ladder Logic",
@@ -187,13 +187,13 @@ const projects = [
             "Fibre-Optic Sensors",
             "Pneumatics"
         ],
-        "what": "I designed and built an adjustable-width conveyor for a dual-arm robotic cell to accommodate different pump and cap sizes while preventing misalignment, stacking and tangling of pump dip tubes during transfer.",
-        "how": "I selected the components, assembled and wired the them, as well as  programmed the CLICK PLUS PLC using ladder logic to coordinate two fibre-optic sensors, a pneumatic pusher and a stepper motor driven ball-screw actuator. I designed the HMI to support automatic operation, manual jogging, single-cycle operation and various adjustments, as well as enabled saving and loading motion parameters.",
-        "result": "I successfully tested and integrated the conveyor into the robotic cell. The system automatically accommodated variations in robotic pickup, advancing 1–4 pumps per pick-up cycle and remaining idle when no pumps were deposited. When full, it stopped both the pusher and loading robot until space became available, preventing any resulting damage.",
+        "what": "I designed and built an adjustable-width conveyor to transfer pumps and caps between 2 robotic arms. The adjustable width accommodated different pump and cap sizes. The conveyor kept components aligned, prevented stacking and kept pump dip tubes from tangling.",
+        "how": "I selected, assembled and wired the components and programmed the CLICK PLUS PLC using ladder logic to coordinate 2 fibre-optic sensors, a pneumatic pusher and a stepper-driven ball-screw actuator. I developed the C-more HMI to support automatic operation, manual jogging and single-cycle operation. Operators could adjust, save and load motion parameters.",
+        "result": "I tested and integrated the conveyor into the robotic cell. The conveyor automatically advanced batches of 1–4 pumps per cycle and remained idle when the loading robot deposited no pumps. When the conveyor reached capacity, it stopped both the pneumatic pusher and the loading robot until space became available, preventing overloading.",
         "technicalDetails": [
             ["Controller", "CLICK PLUS C2-03CPU-2 with C2-08D1-4VC I/O"],
             ["Linear actuator", "300 mm ball-screw stroke, DM556 stepper driver"],
-            ["Sensors & pneumatics", "2 E3X-NA11 fibre-optic sensors, 24 V DC 5/2-way solenoid valve"],
+            ["Sensors & pneumatics", "2 × Omron E3X-NA11 fibre-optic amplifiers, 24 V DC 5/2-way solenoid valve"],
             ["HMI parameters", "Speed, acceleration, deceleration, stroke length and cycle delays"]
         ],
         "thumbnail": "images/pump-transfer-01.webp",
@@ -244,9 +244,9 @@ const projects = [
             "Bluetooth",
             "Wi-Fi"
         ],
-        "what": "I developed a multi-node wireless occupancy tracking system that uses mmWave radar to detect and track multiple people across separate indoor areas, providing real-time position monitoring and historical movement playback.",
-        "how": "I programmed two ESP32 sensor nodes in C++ to decode radar data transmitted over UART and send target coordinates to the base station over Bluetooth Classic. I connected a TFT display and microSD reader to the base station through SPI and developed a web interface hosted directly on the base station, accessible over Wi-Fi using HTTP.",
-        "result": "The system successfully tracked multiple people simultaneously, displayed their real-time positions both locally and remotely, and recorded their timestamped coordinates for playback. Users could switch between live sensor views and historical movement playback without interrupting data collection.",
+        "what": "I developed a multi-node wireless system that uses mmWave radar to track multiple people across separate indoor areas, providing real-time position data and historical movement playback.",
+        "how": "I programmed 2 ESP32 sensor nodes in C++ to decode radar data transmitted over UART and send target coordinates to the base station over Bluetooth Classic. I connected a TFT display and microSD reader to the base station via SPI and developed an onboard web interface accessible over Wi-Fi using HTTP.",
+        "result": "The system tracked multiple people simultaneously, displayed their real-time positions both locally and remotely and recorded their timestamped coordinates for playback. Users could switch between live sensor views and historical movement playback without interrupting data collection.",
         "technicalDetails": [
             ["Network architecture", "2 sensor nodes, 1 base station, star topology"],
             ["Radar sensors", "HLK-LD2450, 24 GHz mmWave"],
@@ -292,10 +292,11 @@ const projects = [
         "id": "arm-drive",
         "title": "STM32 Rover Arm Control PCB",
         "category": categoryNames.embedded,
+        "filterCategories": [categoryNames.automation],
         "year": "2025",
         "context": contexts.roboticsTeam,
-        "date": "October 2025",
-        "summary": "A custom four-layer PCB for power regulation and communication between a Mars rover and its robotic arm.",
+        "date": "November 2025",
+        "summary": "A custom 4-layer PCB for power regulation and communication between a Mars rover and its robotic arm.",
         "tools": [
             "KiCad",
             "PCB Design",
@@ -303,15 +304,15 @@ const projects = [
             "CAN Bus",
             "RS-485"
         ],
-        "what": "As part of the University of Guelph Robotics Team, I co-designed a control board to interface our rover’s main controller with the robotic arm’s ODrive motor controllers and Dynamixel actuators.",
-        "how": "I designed the onboard power supply using a buck converter and an LDO regulator and contributed to schematic development and four-layer PCB routing in KiCad. We incorporated separate CAN interfaces for the rover bus and ODrive controllers, along with a MAX485 transceiver for UART-to-RS-485 communication with Dynamixel actuators.",
-        "result": "The completed design consolidated two motor communication protocols and onboard power regulation onto a single PCB, allowing a common STM32 microcontroller to manage both actuator systems.",
+        "what": "I co-designed a 4-layer PCB to interface the rover’s main controller with the robotic arm’s ODrive motor controllers and Dynamixel actuators.",
+        "how": "I designed the onboard power supply using a buck converter and an LDO regulator. I also contributed to schematic development and 4-layer PCB routing in KiCad. We incorporated separate CAN interfaces for the rover bus and ODrive controllers, along with a MAX485 transceiver for UART-to-RS-485 communication with Dynamixel actuators.",
+        "result": "The completed design consolidated 2 motor communication protocols and onboard power regulation onto a single PCB, allowing a single STM32 microcontroller to manage both actuator systems.",
         "technicalDetails": [
             ["Microcontroller", "STM32G0B1CET6"],
-            ["PCB Construction", "4-layer PCB"],
-            ["Power Supply", "12 V input, 5 V and 3.3 V regulated outputs"],
+            ["PCB construction", "4-layer PCB"],
+            ["Power supply", "12 V input, 5 V and 3.3 V regulated outputs"],
             ["Communication", "2 × CAN, RS-485 via MAX485"],
-            ["Programming & Debugging", "SWD"]
+            ["Programming & debugging", "SWD"]
         ],
         "thumbnail": "images/arm-drive-01.png",
         "thumbnailStyle": "pcb",
@@ -333,15 +334,15 @@ const projects = [
         "year": "2026",
         "context": contexts.petra,
         "date": "April to August 2026",
-        "summary": "A full-scale 3D model and 2D floor plans of a 2 story manufacturing facility developed to support production planning, equipment relocation and quality audits.",
+        "summary": "A full-scale 3D model and 2D floor plans of a two-storey, 120,000 sq. ft. manufacturing facility developed to support production planning, equipment relocation and quality audits.",
         "tools": [
             "AutoCAD Architecture",
             "3D Modelling",
             "2D Drafting",
             "Field Measurements"
         ],
-        "what": "I independently developed a full-scale 3D model and corresponding 2D floor plans of Petra’s manufacturing facility, consolidating existing documentation and on-site measurements into a comprehensive representation of both floors.",
-        "how": "I cross-referenced existing drawings with on-site measurements taken using a tape measure and laser distance meter. I reconstructed both floors in AutoCAD Architecture while modelling the equipment using measured footprints and heights, incorporating standardized equipment nomenclature. I organized and scetched architectural elements, furniture, equipment, utilities, and safety devices into dedicated layers and views that could be displayed individually or all together.",
+        "what": "I independently developed a full-scale 3D model and corresponding 2D floor plans for both floors of Petra’s manufacturing facility using existing documentation and on-site measurements.",
+        "how": "I cross-referenced existing drawings with on-site measurements taken using a tape measure and laser distance meter. I reconstructed both floors in AutoCAD Architecture, modelled equipment using measured footprints and heights and applied standardized equipment identifiers. I organized architectural elements, furniture, equipment, utilities and safety devices into dedicated layers and views that could be displayed individually or in combination.",
         "result": "The completed model enabled maintenance personnel to evaluate proposed production layouts, plan equipment relocations and identify suitable locations for new machinery. It also supported quality audits by documenting designated storage areas for raw materials, bulk products, finished goods and rejected goods.",
         "technicalDetails": [
             ["Facility size", "120,000+ sq. ft."],
@@ -387,9 +388,9 @@ const projects = [
             "Iterative Design",
             "3D Printing"
         ],
-        "what": "As part of a 4 member team I designed a miniature basketball launcher that had to be simple enough for children to operate while fitting inside a Kinder Maxi egg when disassembled.",
-        "how": "I developed a spring-loaded launching mechanism with a winding dial to adjust the launch distance and a release lever to shoot the projectile. I created the 3D models and technical drawings in SolidWorks and iteratively tested the 3D-printed prototypes to improve structural strength, connection stability, compactness and launch distance.",
-        "result": "The final design achieved an adjustable launch distance of up to 3 meters while fitting inside a 10 cm Kinder Maxi egg when disassembled.",
+        "what": "As part of a team of 4 members, I designed a miniature basketball launcher that children could operate independently and that could fit inside a Kinder Maxi egg when disassembled.",
+        "how": "I developed a spring-loaded mechanism with a winding dial to adjust launch distance and a release lever to launch the ball. I created the 3D models and technical drawings in SolidWorks and tested successive 3D-printed prototypes to improve structural strength, joint fit and retention, compactness and launch distance.",
+        "result": "The final design achieved an adjustable launch distance of up to 3 m while fitting inside a 10 cm Kinder Maxi egg when disassembled.",
         "technicalDetails": [
             ["Material", "PLA"],
             ["Maximum launch distance", "3 m"],
@@ -427,16 +428,16 @@ const projects = [
         "year": "2025",
         "context": contexts.engineeringDesignII,
         "date": "January to April 2025",
-        "summary": "A functional, reverse engineered SolidWorks model of a solar-powered mechanical elephant assembly.",
+        "summary": "A functional SolidWorks assembly of a solar-powered mechanical elephant, reverse-engineered from 69 unique parts.",
         "tools": [
             "SolidWorks",
             "3D Modelling",
             "2D Technical Drawings",
             "Reverse Engineering"
         ],
-        "what": "I worked in a team of 4 members to reverse engineer a solar-powered mechanical elephant and replicate its geometry and mechanical motion.",
+        "what": "I worked in a team of 4 members to reverse-engineer a solar-powered mechanical elephant and replicate its geometry and movement.",
         "how": "I measured individual components using calipers and created 3D models and 2D technical drawings in SolidWorks. We combined the parts into a single assembly and verified the movement of the gears and linkages.",
-        "result": "We completed a functional assembly consisting of 69 unique parts and 138 total components. I also created an animated exploded view illustrating the assembly sequence.",
+        "result": "We completed a functional assembly containing 138 components across 69 unique parts. I also created an animated exploded view illustrating the assembly sequence.",
         "technicalDetails": [
             ["Unique parts", "69"],
             ["Total components", "138"]
@@ -465,7 +466,7 @@ const projects = [
             },
             {
                 "src": "images/elephant-03.png",
-                "caption": "Isometric view from a component's technical drawing.",
+                "caption": "Isometric view from a component’s technical drawing.",
                 "width": 365,
                 "height": 453
             }
@@ -480,17 +481,15 @@ const projects = [
         "year": "2025",
         "context": contexts.roboticsTeam,
         "date": "March 2025",
-        "summary": "An LED .sequencing circuit prototyped on a breadboard and assembled on a custom PCB.",
+        "summary": "An LED sequencing circuit prototyped on a breadboard and assembled on a custom PCB.",
         "tools": ["KiCad", "Circuit Design", "PCB Design", "Soldering"],
-        "what": "I designed and built a circuit that lights up 8 LEDs one at a time in a repeating sequence.",
-        "how": "I first assembled and tested the circuit on a breadboard. Afterwards, I verified that it operates as designed, I recreated the circuit in KiCad, designed the PCB layout and routed the traces. I then ordered the manufactured PCB and soldered the components onto the board by hand.",
-        "result": "The completed PCB operated as designed without the breadboard, cycling through all 8 LEDs in the intended sequence.",
+        "what": "I designed and built a circuit that sequentially illuminates 8 LEDs in a repeating pattern.",
+        "how": "I assembled and tested the circuit on a breadboard before recreating the schematic in KiCad, designing the PCB layout and routing the traces. I then ordered the PCB and hand-soldered the components onto the board.",
+        "result": "The completed PCB continuously cycled through all 8 LEDs in the intended sequence.",
         "technicalDetails": [
             ["Timer", "NE555P"],
             ["Binary counter", "SN74HC161N, 4-bit"],
             ["Decoder", "SN74HC138N, 3-to-8"],
-            ["Outputs", "8 LEDs"],
-            ["Passive components", "12 resistors, 2 capacitors"],
             ["Assembly", "Through-hole soldering"]
         ],
                 "thumbnail": "images/sequencer-01.jpg",
@@ -510,13 +509,13 @@ const projects = [
             },
             {
                 "src": "images/sequencer-03.png",
-                "caption": "Preliminary PCB layout and trace routing in KiCad.",
+                "caption": "KiCad 3D rendering of the preliminary PCB design.",
                 "width": 1247,
                 "height": 656
             },
             {
                 "src": "images/sequencer-04.png",
-                "caption": "KiCad 3D render of the preliminary PCB design.",
+                "caption": "Electrical schematic of the preliminary LED circuit in KiCad.",
                 "width": 1140,
                 "height": 622
             }
@@ -528,6 +527,7 @@ const projects = [
         "id": "pinball",
         "title": "Arduino-Based Pinball System",
         "category": categoryNames.embedded,
+        "filterCategories": [categoryNames.automation],
         "year": "2024",
         "context": contexts.esw,
         "date": "September to November 2024",
@@ -538,14 +538,14 @@ const projects = [
             "C++",
             "Arduino IDE"
         ],
-        "what": "Worked in a multidisciplinary team of 7 members as part of the University of Guelph's Engineers for a Sustainable World chapter to design and build a pinball machine that collected aluminum pop tabs to be used for donation to the Royal Canadian Legion.",
-        "how": "I designed and assembled the circuit and programmed the Arduino and ESP32 in C++ via Arduino's IDE. An infrared sensor detected incoming pop tabs, triggering a servo-operated gate to release the ball. I also integrated 6 sensors to track the player's score and trigger lighting sequences and sound effects. Scores were displayed on an LCD and uploaded to the ESW website over Wi-Fi through ESP32.",
-        "result": "The completed machine automated pop tab collection, ball release and scorekeeping, resetting after each game to accept another donation.",
+        "what": "I worked in a multidisciplinary team of 7 members to design and build a pinball machine that accepted aluminum pop tabs in exchange for gameplay. The collected tabs were intended for donation to the Royal Canadian Legion.",
+        "how": "I designed and assembled the circuit and programmed the Arduino and ESP32 in C++ using the Arduino IDE. An infrared sensor detected incoming pop tabs and triggered a servo-operated gate to release the ball. I integrated 6 additional sensors to track scores and trigger lighting sequences and sound effects. The ESP32 sent scores to the ESW website over Wi-Fi using HTTP, while an LCD displayed the player’s score locally.",
+        "result": "The completed machine automatically collected pop tabs, released the ball, tracked scores and reset after each game, locking the ball until another pop tab was inserted.",
         "technicalDetails": [
             ["Microcontrollers", "Arduino Uno, ESP32"],
             ["Programming", "C++ (Arduino IDE)"],
             ["Actuation", "Servo motor"],
-            ["Outputs", "30 LEDs, 16x2 LCD Display, 2 30W Speakers"]
+            ["Outputs", "30 LEDs, 16 × 2 LCD, 2 × 30 W speakers"]
         ],
         "thumbnail": "images/pinball-01.jpg",
         "thumbnailStyle": "pinball",
@@ -573,22 +573,22 @@ const projects = [
         "year": "2024",
         "context": contexts.digitalSystems,
         "date": "November 2024",
-        "summary": "A 4-bit arithmetic logic unit designed in VHDL, simulated in Xilinx ISE and implemented on a Nexys 3 FPGA",
+        "summary": "A 4-bit arithmetic logic unit designed in VHDL, simulated in Xilinx ISE and implemented on a Nexys 3 FPGA development board.",
         "tools": [
             "VHDL",
             "Xilinx ISE",
             "FPGA"
         ],
-        "what": "I designed a modular 4-bit Arithmetic Logic Unit (ALU) capable of performing arithmetic and bitwise logic operations on two 4-bit binary inputs.",
-        "how": "I developed individual VHDL modules for the half adder, full adder, arithmetic circuit and logic circuit. I integrated these modules using three operation selection signals and a carry input. I then created a testbench in Xilinx ISE and compared the simulated output waveforms against the expected results for each operation.",
-        "result": "I implemented the ALU on a Nexys 3 FPGA and verified its functionality by changing the binary inputs using the switches on the board and observing the results on the seven-segment display.",
+        "what": "I designed a modular 4-bit arithmetic logic unit (ALU) capable of performing arithmetic and bitwise logic operations on two 4-bit binary inputs.",
+        "how": "I developed individual VHDL modules for the half adder, full adder, arithmetic circuit and logic circuit. I integrated these modules using 3 operation-select signals and a carry input. I then created a testbench in Xilinx ISE and compared the simulated output waveforms against the expected results for each operation.",
+        "result": "I implemented the ALU on a Nexys 3 FPGA development board and verified its operation using the onboard switches and seven-segment display.",
         "technicalDetails": [
             ["Development board", "Digilent Nexys 3"],
             ["FPGA", "Xilinx Spartan-6"],
             ["Operand width", "4 bits"],
             ["Operation selection", "3 select bits and 1 carry input"],
-            ["Arithmetic operations", "Transfer, increment, decrement, addition, and subtraction"],
-            ["Logic operations", "AND, OR, XOR, and NOT"],
+            ["Arithmetic operations", "Transfer, increment, decrement, addition and subtraction"],
+            ["Logic operations", "AND, OR, XOR and NOT"],
             ["Output width", "4 bits"]
         ],
         "thumbnail": "images/alu-01.jpg",
@@ -596,7 +596,7 @@ const projects = [
         "gallery": [
             {
                 "src": "images/alu-01.jpg",
-                "caption": "Nexys 3 FPGA displaying the ALU output during hardware testing.",
+                "caption": "Nexys 3 FPGA development board displaying the ALU output during hardware testing.",
                 "width": 1542,
                 "height": 2048
             },
