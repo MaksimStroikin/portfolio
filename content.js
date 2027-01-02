@@ -266,7 +266,6 @@ const projects = [
             {
                 "src": "images/radar-demo.mp4",
                 "type": "video",
-                "poster": "images/occupancy-replay.webp",
                 "alt": "Web dashboard demonstrating live radar tracking and historical movement playback.",
                 "caption": "Live position tracking and historical movement playback through the web dashboard (2.5× speed, no audio).",
                 "width": 900,
